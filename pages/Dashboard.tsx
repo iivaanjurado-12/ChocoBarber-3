@@ -14,14 +14,8 @@ const fullTimeSlots = [
     "00:00"
 ];
 
-const formatTimeDisplay = (time24: string) => {
-    const [hours, minutes] = time24.split(':');
-    const h = parseInt(hours, 10);
-    const meridiem = h >= 12 && h < 24 ? 'PM' : 'AM';
-    const h12 = h % 12 || 12;
-    // Pad hours with leading zero if needed to match design
-    const h12Str = h12 < 10 ? `0${h12}` : `${h12}`;
-    return { time: `${h12Str}:${minutes}`, meridiem };
+const formatTime24 = (time: string) => {
+    return `${time}`; // Force string update
 };
 
 const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
@@ -50,7 +44,7 @@ const AppointmentCard: React.FC<{ appointment: Appointment }> = ({ appointment }
         return (
             <Link to="/new" className="w-full h-full min-h-[60px] border border-dashed border-white/10 rounded-xl flex items-center justify-center gap-2 text-gray-500 hover:text-primary hover:border-primary/50 hover:bg-primary/5 transition-all group/btn">
                 <span className="material-symbols-outlined group-hover/btn:scale-110 transition-transform">add_circle</span>
-                <span className="text-sm font-medium">Disponible para reserva</span>
+                <span className="text-sm font-medium">Disponible</span>
             </Link>
         );
     }
@@ -250,7 +244,6 @@ const Dashboard: React.FC = () => {
                     <div className="max-w-6xl mx-auto w-full pb-20">
                         <div className="flex flex-col gap-0 relative">
                             {/* Visual Time Indicator */}
-                            {/* Visual Time Indicator */}
                             {(() => {
                                 const now = new Date();
                                 const isToday = now.getDate() === currentDate.getDate() &&
@@ -289,13 +282,11 @@ const Dashboard: React.FC = () => {
                             })()}
 
                             {timeline.map((appt) => {
-                                const { time, meridiem } = formatTimeDisplay(appt.time);
+                                const timeDisplay = formatTime24(appt.time);
                                 return (
                                     <div key={appt.id} className="group flex gap-4 min-h-[80px]">
                                         <div className="w-16 pt-2 text-right shrink-0">
-                                            <span className={`${appt.type === 'occupied' ? 'text-white' : 'text-gray-500'} font-medium text-sm block`}>{time}</span>
-                                            {appt.type === 'occupied' && <span className="text-gray-600 text-xs">{meridiem}</span>}
-                                            {appt.type === 'break' && <span className="text-gray-600 text-xs">{meridiem}</span>}
+                                            <span className={`${appt.type === 'occupied' ? 'text-white' : 'text-gray-500'} font-medium text-sm block`}>{timeDisplay}</span>
                                         </div>
                                         <div className="flex-1 relative pb-6 border-l border-white/10 pl-6 group-last:border-l-0">
                                             <AppointmentCard appointment={appt} />
